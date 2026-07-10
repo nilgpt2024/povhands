@@ -13,6 +13,9 @@ app/sdk/
 # Website (tracked in separate repo)
 povhands-website/
 
+# App (tracked in separate repo)
+povhands-app/
+
 # Files for the ART/Dalvik VM
 *.dex
 

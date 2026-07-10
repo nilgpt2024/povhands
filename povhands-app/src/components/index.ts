@@ -1,1 +1,0 @@
-export { QualityScoreBadge } from './QualityScoreBadge';
