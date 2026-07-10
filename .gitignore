@@ -10,6 +10,9 @@ RootEncoder/
 # Local toolchain SDK (cmake etc.)
 app/sdk/
 
+# Website (tracked in separate repo)
+povhands-website/
+
 # Files for the ART/Dalvik VM
 *.dex
 
