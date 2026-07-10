@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pov-bg: #0a0f1c;
+  --color-pov-bg-secondary: #111827;
+  --color-pov-card: rgba(255, 255, 255, 0.05);
+  --color-pov-border: rgba(255, 255, 255, 0.1);
+  --color-pov-accent: #00d4ff;
+  --color-pov-accent-dim: rgba(0, 212, 255, 0.15);
+  --color-pov-amber: #f59e0b;
+  --color-pov-green: #10b981;
+  --color-pov-red: #ef4444;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-pov-bg);
+    color: #e2e8f0;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  ::selection {
+    background-color: var(--color-pov-accent-dim);
+    color: white;
+  }
+
+  /* 滚动条样式 */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--color-pov-bg); }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+}
