@@ -7,6 +7,9 @@
 # Submodules and external repositories
 RootEncoder/
 
+# Local toolchain SDK (cmake etc.)
+app/sdk/
+
 # Files for the ART/Dalvik VM
 *.dex
 
@@ -42,6 +45,7 @@ db.sqlite-journal
 *.iws
 *.ipr
 .vscode/
+.trae/
 *~
 
 # Log files

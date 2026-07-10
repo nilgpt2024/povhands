@@ -1,0 +1,76 @@
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+
+buildscript {
+  // Simple helper to allow us to read version of React Native from root project.
+  ext.getNodePackageVersion = { packageName ->
+    def packageJsonPath = ["node", "--print", "require.resolve('${packageName}/package.json', { paths: [require.resolve('react-native/package.json')] })"].execute(null, rootDir).text.trim()
+    def packageJson = new groovy.json.JsonSlurper().parseText(new File(packageJsonPath).text)
+    return packageJson.version
+  }
+}
+
+def isNewArchitectureEnabled() {
+  return rootProject.ext.has("newArchEnabled") && rootProject.ext.get("newArchEnabled") == "true"
+}
+
+android {
+  namespace "expo.modules.povcamera"
+  compileSdk rootProject.ext.compileSdkVersion
+
+  defaultConfig {
+    minSdk rootProject.ext.minSdkVersion
+    targetSdk rootProject.ext.targetSdkVersion
+    versionCode 1
+    versionName "0.1.0"
+  }
+
+  buildTypes {
+    release {
+      minifyEnabled false
+      consumerProguardFiles "proguard-rules.pro"
+    }
+  }
+
+  lintOptions {
+    abortOnError false
+  }
+
+  kotlinOptions {
+    jvmTarget = "17"
+  }
+
+  sourceSets {
+    main {
+      if (isNewArchitectureEnabled()) {
+        java.srcDirs += ["src/newarch"]
+      } else {
+        java.srcDirs += ["src/oldarch"]
+      }
+    }
+  }
+}
+
+dependencies {
+  implementation project(':expo-modules-core')
+  implementation "org.jetbrains.kotlin:kotlin-stdlib:${rootProject.ext.kotlinVersion}"
+  implementation("com.facebook.react:react-android")
+
+  // CameraX
+  def camerax_version = "1.3.4"
+  implementation "androidx.camera:camera-core:${camerax_version}"
+  implementation "androidx.camera:camera-camera2:${camerax_version}"
+  implementation "androidx.camera:camera-lifecycle:${camerax_version}"
+  implementation "androidx.camera:camera-video:${camerax_version}"
+  implementation "androidx.camera:camera-view:${camerax_version}"
+
+  // MediaPipe Tasks Vision (hand landmarker)
+  implementation "com.google.mediapipe:tasks-vision:0.10.21"
+
+  // Coroutines
+  implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3"
+
+  // Lifecycle
+  implementation "androidx.lifecycle:lifecycle-process:2.7.0"
+  implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.7.0"
+}

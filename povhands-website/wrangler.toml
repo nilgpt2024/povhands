@@ -1,0 +1,11 @@
+name = "povhands-website"
+pages_build_output_dir = "out"
+compatibility_date = "2025-07-06"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "povhands-db"
+database_id = "47bab84d-9d9f-4023-ae1d-543619a1865c"
+
+[vars]
+API_VERSION = "v1"
